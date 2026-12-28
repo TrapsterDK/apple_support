@@ -1,5 +1,4 @@
-load("//rules:apple_genrule.bzl", "apple_genrule")
-load(":universal_exec_tool.bzl", "force_exec", "universal_exec_tool")
+load(":universal_exec_tool.bzl", "force_exec", "layering_check_modulemap", "universal_exec_tool")
 
 package(default_visibility = ["//visibility:public"])
 
@@ -8,12 +7,9 @@ exports_files(glob(
     ["**"],
 ))
 
-apple_genrule(
+layering_check_modulemap(
     name = "generate_layering_check_modulemap",
-    outs = ["layering_check.modulemap"],
-    cmd = "$(execpath generate-modulemap.sh) > $(OUTS)",
     tags = ["manual"],
-    tools = ["generate-modulemap.sh"],
 )
 
 # TODO: Remove when we drop bazel 7.x

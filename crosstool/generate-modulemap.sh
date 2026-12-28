@@ -2,6 +2,8 @@
 
 set -euo pipefail
 
+exec > "$1"
+
 cd "${DEVELOPER_DIR:-/Library/Developer/CommandLineTools}"
 
 echo 'module "crosstool" [system] {'
